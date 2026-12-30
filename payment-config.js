@@ -1,13 +1,11 @@
-/* PUBLIC configuration — only use Stripe-hosted Payment Link URLs, never API keys.
-   Keep mode: "disabled" until the correct Stripe account, terms and payment links are verified.
-   See START_HERE.txt in the delivery archive.
-*/
+/* Public Stripe-hosted Payment Links only. Never include secret API keys.
+   Clients confirm their individual signed project agreement before checkout. */
 window.SHE_BUILDS_PAYMENTS = Object.freeze({
-  mode: "disabled", // "disabled", "test", or "live"
-  projectTermsUrl: "", // approved, published terms URL; required for checkout
+  mode: "live",
+  paymentInfoUrl: "/before-you-pay.html",
   links: Object.freeze({
-    essential: "", // live GBP 247.50 deposit
-    signature: "", // live GBP 497.50 deposit
-    bespoke: ""    // live GBP 997.50 deposit
+    essential: "https://buy.stripe.com/cNibJ288ZfCX2nB3ye0RG00",
+    signature: "https://buy.stripe.com/8x2bJ20GxaiD3rF2ua0RG02",
+    bespoke: "https://buy.stripe.com/fZucN69d32Qb3rFc4K0RG01"
   })
 });

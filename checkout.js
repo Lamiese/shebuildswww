@@ -28,12 +28,12 @@
       return url.href;
     } catch (_) { return null; }
   }
-  function validTerms(value) {
+  function validPaymentInfo(value) {
     if (!value || typeof value!=='string') return null;
     try {
       var u=new URL(value,window.location.origin);
       if (u.protocol!=='https:' && !(u.origin===window.location.origin && u.protocol==='http:')) return null;
-      if (u.username || u.password) return null;
+      if (u.origin!==window.location.origin || u.username || u.password) return null;
       return u.href;
     } catch (_) { return null; }
   }
@@ -59,14 +59,14 @@
     document.getElementById('deposit').textContent=pounds(half);
     document.getElementById('balance').textContent=pounds(half);
     document.getElementById('due').textContent=pounds(half);
-    var termsUrl=validTerms(payment.projectTermsUrl);
+    var termsUrl=validPaymentInfo(payment.paymentInfoUrl);
     activeUrl=termsUrl?validStripeLink((payment.links||{})[key]):null;
     terms.checked=false;
     termsWrap.hidden=!activeUrl;
     if (activeUrl) {
       termsLink.href=termsUrl;
-      status.textContent=payment.mode==='test'?'Test checkout only — no real payment.':'Pay the deposit securely on Stripe’s hosted checkout page. The remainder is due before launch.';
-      note.textContent='Your project is confirmed after payment is verified and scope and timing are agreed. The remaining balance is requested separately.';
+      status.textContent=payment.mode==='test'?'Test checkout only — no real payment.':'Once your project scope and signed agreement are confirmed, pay your deposit securely through Stripe.';
+      note.textContent='Payment is processed by LP MARKETING through Stripe. We will check your payment and confirm next steps by email. The remaining 50% is requested separately before launch.';
     } else {
       status.textContent='Online checkout is not open yet. Request your deposit details and we will confirm your project by email.';
       note.textContent='No payment is taken on this page. Your project is confirmed after payment is verified and scope and timing are agreed.';
